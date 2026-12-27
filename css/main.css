@@ -8,7 +8,11 @@
     --link-underline: 3px var(--link-color) solid;
 
     --topbar-bg-color: #117ACA;
-    --topbar-font: Lucida Sans Unicode;
+    /*Wikipedia's font scheme: system sans-serif for text, serif for titles and section headings*/
+    --sans-font: sans-serif;
+    --serif-font: "Linux Libertine", Georgia, Times, serif;
+
+    --topbar-font: var(--sans-font);
     --topbar-hoverover-color: #3CB371;
 
     --menu-font-size: 16px;
@@ -22,13 +26,18 @@
 
     --content-left-padding: 60px;
     --content-right-padding: 60px;
-    --content-font: Tahoma;
+    --content-font: var(--sans-font);
     --content-font-size: 14px;
 
     --footer-column-hoverover-color: #0b4e82;
     --footer-link-top-bottom-padding: 5px;
     --footer-link-left-right-padding: 10px;
   }
+
+.content h1,
+.content h2 {
+  font-family: var(--serif-font);
+}
 
 a:not(.unstyled) {
   font-weight: bold;
@@ -569,4 +578,205 @@ a:not(.unstyled):hover {
   cursor: pointer;
   font-weight: bold;
   margin: 10px 0;
+}
+
+.footnote {
+  font-size: 13px;
+  color: #555;
+  margin: 6px 0;
+}
+
+/*LIST PAGES (information/list-of-us-states-by-*): js/sortable-table.js*/
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 10px 0 24px;
+}
+
+.data-table {
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 600px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.data-table thead th {
+  background-color: var(--topbar-bg-color);
+  color: white;
+  font-weight: bold;
+  vertical-align: bottom;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.data-table thead th::after {
+  content: " \2195";
+  opacity: 0.5;
+}
+
+.data-table thead th[aria-sort="ascending"]::after {
+  content: " \25B2";
+  opacity: 1;
+}
+
+.data-table thead th[aria-sort="descending"]::after {
+  content: " \25BC";
+  opacity: 1;
+}
+
+.data-table thead th:hover,
+.data-table thead th:focus {
+  background-color: var(--topbar-hoverover-color);
+  outline: none;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #f4f8fb;
+}
+
+.data-table tbody tr:hover {
+  background-color: #E4F6EC;
+}
+
+.data-table tfoot td {
+  font-weight: bold;
+  background-color: #eaeaea;
+  border-top: 2px solid #999;
+}
+
+.table-search {
+  display: block;
+  margin: 16px 0 4px;
+  font-size: 14px;
+}
+
+.table-search input {
+  font: inherit;
+  padding: 4px 8px;
+  margin-left: 4px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+}
+
+.table-description {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.table-description p {
+  margin: 6px 0;
+}
+
+.list-figure {
+  margin: 16px 0;
+  text-align: center;
+  max-width: 600px;
+}
+
+.list-figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+.list-figure figcaption {
+  font-size: 13px;
+  color: #444;
+  margin-top: 6px;
+}
+
+.region-list details {
+  margin: 4px 0 10px;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: bold;
+  margin: 6px 0;
+}
+
+.elections {
+  list-style: none;
+  padding-left: 0;
+}
+
+.elections li {
+  margin: 4px 0;
+}
+
+.ev {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.ev .dem {
+  color: blue;
+}
+
+.ev .rep {
+  color: red;
+}
+
+.ev .winner {
+  text-decoration: underline;
+}
+
+.big {
+  font-size: 16px;
+}
+
+/*FLASHCARDS (Quizlet embeds)*/
+
+.quizlet-heading {
+  font-size: 18px;
+  margin: 28px 0 8px;
+}
+
+.quizlet-note {
+  font-size: 13px;
+  font-weight: normal;
+  color: #666;
+}
+
+.quizlet iframe {
+  width: 100%;
+  max-width: 900px;
+  height: 500px;
+  border: 0;
+}
+
+.quizlet-link {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/*SUPPORT US*/
+
+.embed-code {
+  display: block;
+  font-size: 13px;
+  margin: 4px 0 24px;
+}
+
+.embed-code textarea {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 4px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.badge {
+  margin: 16px 0 6px;
+}
+
+.badge figcaption {
+  margin-bottom: 6px;
 }
